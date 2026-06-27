@@ -1,0 +1,318 @@
+Claro. Vou te passar um **roteiro falado**, como se fosse para você gravar o vídeo. Você pode copiar, adaptar os nomes e ir lendo enquanto mostra o VS Code e o navegador.
+
+A ideia do vídeo é:
+
+```text
+1. Você aparece na câmera e se identifica.
+2. Mostra a estrutura do projeto no VS Code.
+3. Explica Router, Controller, Service, Model, Migration e Database.
+4. Mostra o site rodando no navegador.
+5. Faz um teste vivo.
+6. Finaliza e coloca o link no README.
+```
+
+Aqui está o roteiro completo:
+
+ROTEIRO PARA O VÍDEO DA ATIVIDADE — APLICAÇÃO MVC EM PHP
+
+TEMPO ESTIMADO: 4 A 8 MINUTOS
+
+---
+
+1. ABERTURA — IDENTIFICAÇÃO
+
+---
+
+[Aparecer olhando para a câmera nos primeiros segundos]
+
+Olá, meu nome é [SEU NOME COMPLETO], sou da turma [SUA TURMA] do curso [SEU CURSO].
+
+Neste vídeo, eu vou apresentar a estrutura interna e o fluxo de funcionamento da nossa aplicação MVC em PHP. Vou mostrar como o projeto está organizado, explicar o papel das rotas, controllers, services, models, migrations e da conexão com o banco SQLite. Também vou demonstrar o sistema funcionando no navegador, fazendo uma ação prática na interface.
+
+---
+
+2. MOSTRAR A ESTRUTURA DO PROJETO NO VS CODE
+
+---
+
+[Mostrar o VS Code aberto com a árvore de arquivos do lado esquerdo]
+
+Aqui no VS Code nós temos a estrutura do projeto. O projeto segue o padrão MVC, que separa a aplicação em responsabilidades diferentes.
+
+A pasta app concentra a maior parte da lógica da aplicação. Dentro dela ficam os controllers, os services e os models.
+
+Também temos a pasta de rotas, onde ficam os arquivos responsáveis por direcionar a URL para o controller correto.
+
+Além disso, temos a parte de database ou banco de dados, onde fica a conexão com o SQLite, e a pasta de migrations, onde ficam os arquivos que criam a estrutura das tabelas no banco.
+
+Essa separação é importante porque deixa o código mais organizado, mais fácil de entender e mais fácil de manter.
+
+---
+
+3. EXPLICAR O ROUTER
+
+---
+
+[Abrir o arquivo de rotas no VS Code]
+
+Agora eu vou começar pelo Router, ou arquivo de rotas.
+
+O Router é responsável por receber a URL acessada pelo usuário e decidir qual controller deve ser chamado.
+
+Por exemplo, quando o usuário acessa uma rota de listagem, cadastro ou edição, o Router identifica essa rota e chama o controller correspondente.
+
+[Mostrar uma rota no código]
+
+Aqui podemos ver que existe uma rota apontando para um controller. Isso significa que, quando essa URL é acessada no navegador, o sistema executa o método definido dentro do controller.
+
+Então o Router funciona como uma ponte entre o endereço acessado no navegador e a lógica da aplicação.
+
+Ele não deve guardar a regra de negócio. A função dele é apenas direcionar a requisição para o lugar certo.
+
+---
+
+4. EXPLICAR O CONTROLLER
+
+---
+
+[Abrir um controller, por exemplo UsuarioController.php]
+
+Agora vou abrir um Controller.
+
+O Controller é responsável por receber a requisição que veio da rota. Ele pega os dados enviados pelo usuário, por exemplo dados de um formulário, e organiza o fluxo da aplicação.
+
+Aqui neste controller, podemos ver métodos que representam ações do sistema, como listar, cadastrar, editar, salvar ou excluir.
+
+[Mostrar um método de salvar/cadastrar]
+
+Neste método, o Controller recebe os dados da requisição. Mas ele não deve fazer toda a validação sozinho. Em uma estrutura mais organizada, ele repassa esses dados para o Service.
+
+Então o Controller funciona como o intermediário entre a rota, a regra de negócio e a resposta que será exibida para o usuário.
+
+Depois que o Service processa os dados, o Controller pode redirecionar para outra tela, carregar uma view ou mostrar uma mensagem de sucesso ou erro.
+
+---
+
+5. EXPLICAR O SERVICE
+
+---
+
+[Abrir o arquivo de Service, por exemplo UsuarioService.php]
+
+Agora vou mostrar o Service.
+
+O Service é onde ficam as regras de negócio da aplicação. Ele é responsável por validar os dados e decidir se uma ação pode ou não acontecer.
+
+Por exemplo, em um cadastro de usuário, o Service pode verificar se o nome foi preenchido, se o e-mail é válido, se a senha está correta ou se aquele usuário já existe.
+
+Essa separação é importante porque evita colocar muita lógica dentro do Controller.
+
+[Mostrar uma função de validação ou cadastro]
+
+Aqui podemos ver que o Service recebe os dados, faz as verificações necessárias e depois chama o Model para salvar ou buscar informações no banco.
+
+Então o fluxo fica mais organizado: o Controller recebe a requisição, o Service valida e aplica a regra de negócio, e o Model conversa com o banco de dados.
+
+---
+
+6. EXPLICAR O MODEL
+
+---
+
+[Abrir um Model, por exemplo UsuarioModel.php]
+
+Agora vou abrir o Model.
+
+O Model é responsável pela comunicação com os dados da aplicação. Ele representa uma entidade do sistema, como usuário, produto, agenda ou qualquer outra tabela.
+
+Aqui no Model ficam os métodos que fazem operações no banco, como inserir, buscar, atualizar ou excluir registros.
+
+[Mostrar um método insert, find, all, update ou delete]
+
+Por exemplo, este método é responsável por salvar informações no banco. Ele recebe os dados já tratados pelo Service e executa a operação usando a conexão com o banco de dados.
+
+O Model não deve cuidar da aparência da página nem decidir regras de negócio complexas. O foco dele é lidar com os dados.
+
+---
+
+7. EXPLICAR AS MIGRATIONS
+
+---
+
+[Abrir a pasta migration ou migrations]
+
+Agora vou mostrar as migrations.
+
+As migrations são arquivos usados para criar ou alterar a estrutura do banco de dados.
+
+[Abrir uma migration que cria tabela]
+
+Aqui temos um arquivo que cria uma tabela no banco. Nele aparecem os campos da tabela, como id, nome, e-mail, senha, data de criação ou outros campos que o sistema utiliza.
+
+A migration serve para documentar e executar a criação da estrutura do banco. Assim, se outra pessoa baixar o projeto, ela consegue recriar as tabelas corretamente.
+
+Então a migration define a estrutura da tabela, e o Model usa essa tabela para gravar e buscar os dados.
+
+---
+
+8. EXPLICAR O DATABASE
+
+---
+
+[Abrir o arquivo Database.php ou arquivo de conexão]
+
+Agora vou mostrar a conexão com o banco de dados.
+
+Aqui fica o arquivo responsável por instanciar a conexão com o banco SQLite.
+
+Normalmente essa conexão é feita usando PDO, que é uma forma segura e organizada de trabalhar com banco de dados no PHP.
+
+[Mostrar a linha da conexão com SQLite]
+
+Aqui podemos ver o caminho do banco SQLite. Quando o sistema precisa salvar ou buscar alguma informação, ele usa essa conexão.
+
+Esse arquivo é importante porque centraliza a conexão. Em vez de cada Model criar uma conexão diferente, todos podem usar a mesma estrutura de conexão.
+
+---
+
+9. MOSTRAR O SITE RODANDO NO NAVEGADOR
+
+---
+
+[Abrir o navegador com o sistema funcionando]
+
+Agora vou mostrar a aplicação rodando no navegador.
+
+Aqui temos a interface do sistema. Essa tela é a parte que o usuário vê e utiliza.
+
+Vou fazer uma ação prática para demonstrar o fluxo completo da aplicação.
+
+[Escolher uma ação: cadastrar usuário, criar item, salvar agenda, fazer login etc.]
+
+Neste exemplo, vou preencher os campos do formulário e clicar em salvar.
+
+---
+
+10. EXPLICAR O FLUXO EM AÇÃO
+
+---
+
+[Enquanto preenche o formulário]
+
+Estou preenchendo os dados na interface. Esses dados serão enviados para uma rota do sistema.
+
+[Ao clicar em salvar]
+
+Ao clicar em salvar, o navegador envia os dados para a rota correspondente.
+
+Essa rota é capturada pelo Router, que chama o Controller responsável.
+
+O Controller recebe os dados da requisição e encaminha para o Service.
+
+O Service faz as validações e aplica as regras de negócio.
+
+Depois disso, o Service chama o Model.
+
+O Model usa a conexão com o banco SQLite para gravar os dados.
+
+Depois que o dado é salvo, o sistema retorna uma resposta para o usuário, como uma mensagem de sucesso ou a atualização da listagem.
+
+[Mostrar que o dado apareceu ou que salvou com sucesso]
+
+Aqui podemos ver que o dado foi salvo com sucesso. Isso confirma que o fluxo passou pela rota, controller, service, model e banco de dados.
+
+---
+
+11. RESUMO FINAL DO FLUXO
+
+---
+
+[Voltar rapidamente para o VS Code ou continuar no navegador]
+
+Resumindo o fluxo:
+
+Primeiro, o usuário interage com a interface no navegador.
+
+Depois, a requisição chega em uma rota.
+
+A rota chama o Controller.
+
+O Controller recebe os dados e chama o Service.
+
+O Service valida e aplica as regras de negócio.
+
+O Service chama o Model.
+
+O Model grava ou busca os dados no banco SQLite.
+
+Por fim, o sistema retorna uma resposta para o usuário.
+
+Esse é o fluxo principal de uma aplicação MVC.
+
+---
+
+12. README E LINK DO YOUTUBE
+
+---
+
+[Abrir o README.md no VS Code]
+
+Depois da gravação, o link do vídeo será colocado no arquivo README.md do projeto.
+
+Aqui no README será adicionada uma seção com o link do vídeo no YouTube.
+
+Antes de fazer o commit, é importante testar o link em uma janela anônima do navegador para garantir que o vídeo está público ou não listado.
+
+Se o vídeo estiver como privado, o professor não conseguirá assistir.
+
+---
+
+13. ENCERRAMENTO
+
+---
+
+[Aparecer novamente olhando para a câmera, se possível]
+
+Com isso, eu apresentei a estrutura da aplicação MVC em PHP, expliquei o papel do Router, Controller, Service, Model, Migrations e Database, e também mostrei um teste prático do sistema funcionando no navegador.
+
+Obrigado.
+
+Agora vou te explicar **o que você precisa fazer enquanto fala**, para não se perder.
+
+## Ordem do que abrir no VS Code
+
+Abra nessa ordem:
+
+```text
+1. routes ou arquivo de rotas
+2. Controller
+3. Service
+4. Model
+5. migration
+6. Database.php ou conexão SQLite
+7. README.md
+```
+
+Quando for mostrar o teste, deixe o navegador do lado do VS Code.
+
+## O que falar na hora do teste vivo
+
+Na hora de clicar no botão de salvar, fale exatamente assim:
+
+```text
+Ao clicar em salvar, os dados saem do formulário e vão para uma rota. Essa rota chama o Controller. O Controller recebe os dados e envia para o Service. O Service valida as regras de negócio. Depois, o Service chama o Model, e o Model grava as informações no banco SQLite. Depois disso, o sistema mostra o resultado na tela.
+```
+
+Isso é a parte mais importante da atividade.
+
+## Sobre mostrar o site rodando
+
+Sim, mostre o site funcionando no navegador. Pode ser local, por exemplo:
+
+```text
+localhost
+localhost:8000
+localhost/nome-do-projeto
+```
+
+Não precisa estar no GitHub Pages, principalmente se for PHP. O GitHub é só para entregar o código e o README com o link do vídeo.
